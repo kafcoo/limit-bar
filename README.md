@@ -4,6 +4,10 @@ Mod pro Claude Code (desktopová aplikace): pás nad polem pro psaní, který uk
 
 Rozhraní modu je v angličtině (`Context`, `5h`, `Week`, `left`), tenhle popis je česky.
 
+![wide](docs/wide.png)
+
+![stacked](docs/stacked.png)
+
 ## Co to ukazuje
 
 - **Context**: kolik z kontextového okna je zaplněno.
