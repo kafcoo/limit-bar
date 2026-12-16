@@ -1,0 +1,5 @@
+{
+  "name": "limit-bar-mods",
+  "owner": { "name": "kafcoo" },
+  "plugins": [{ "name": "limit-bar", "source": "./limit-bar", "description": "Bar above the prompt: context window usage and 5h/weekly plan limits, with pace tracking" }]
+}
