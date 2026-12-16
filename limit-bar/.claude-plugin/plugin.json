@@ -1,1 +1,1 @@
-{ "name": "limit-bar", "version": "1.0.0", "description": "Bar above the prompt: context window usage and 5h/weekly plan limits, with pace tracking", "types": "./types/index.d.ts" }
+{ "name": "limit-bar", "version": "1.1.0", "description": "Bar above the prompt: context window usage and 5h/weekly plan limits, with pace tracking", "types": "./types/index.d.ts" }

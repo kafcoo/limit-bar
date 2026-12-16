@@ -127,6 +127,16 @@ function projection(l: Limit, now: number): number | undefined {
   return runsOut < reset ? runsOut : undefined
 }
 
+// LIMIT_BAR_TERMINAL=hide hides the bar in the terminal (CLI) but keeps it in the desktop app.
+async function hiddenHere($: EngineInterface): Promise<boolean> {
+  try {
+    if ((await $.env.get('LIMIT_BAR_TERMINAL')) !== 'hide') return false
+    return (await $.env.get('CLAUDE_CODE_ENTRYPOINT')) !== 'claude-desktop'
+  } catch {
+    return false
+  }
+}
+
 function fmtPct(p: number): string {
   return (Math.round(p * 10) / 10).toString()
 }
@@ -183,7 +193,7 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     const s = await read($, snapshot)
-    if (e.props.hasSurvey || s === null || (await read($, isHidden))) return next(e)
+    if (e.props.hasSurvey || s === null || (await read($, isHidden)) || (await hiddenHere($))) return next(e)
 
     const { Box, Text, Button } = $.ui.resolve(e)
 

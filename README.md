@@ -41,6 +41,16 @@ Potom restartuj aplikaci (zavřít úplně, ne jen znovu otevřít okno).
 
 Aktualizace: `claude plugin marketplace update limit-bar-mods` a `claude plugin update limit-bar@limit-bar-mods`.
 
+### Jen v aplikaci, ne v terminálu
+
+Mod se kreslí i v terminálovém Claude Code (CLI). Pokud tam používáš stavový řádek ([claude-statusline](https://github.com/kafcoo/claude-statusline)) a nechceš údaje dvakrát, přidej do `~/.claude/settings.json`:
+
+```json
+{ "env": { "LIMIT_BAR_TERMINAL": "hide" } }
+```
+
+Mod se pak schová v terminálu a zůstane v desktopové aplikaci. Aplikaci pozná podle `CLAUDE_CODE_ENTRYPOINT=claude-desktop`.
+
 ### Poznámky
 
 - Hodnoty 5h a týdenního limitu ukazuje jen to, co Claude Code poskytne; u účtů bez těchto limitů se příslušné položky nezobrazí.
@@ -83,6 +93,16 @@ claude plugin install limit-bar@limit-bar-mods
 Then restart the app (quit it completely, not just reopen the window).
 
 Update: `claude plugin marketplace update limit-bar-mods` and `claude plugin update limit-bar@limit-bar-mods`.
+
+### App only, not in the terminal
+
+The mod also renders in terminal Claude Code (CLI). If you use a status line there ([claude-statusline](https://github.com/kafcoo/claude-statusline)) and do not want the figures twice, add this to `~/.claude/settings.json`:
+
+```json
+{ "env": { "LIMIT_BAR_TERMINAL": "hide" } }
+```
+
+The mod then hides itself in the terminal and stays in the desktop app. It detects the app by `CLAUDE_CODE_ENTRYPOINT=claude-desktop`.
 
 ### Notes
 
